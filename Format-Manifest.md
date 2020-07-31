@@ -32,10 +32,12 @@ Simple Example:
     ]
 }```
 
+
 ### Adding multiple pages
 
 To host multiple pages from the same server, you can add a top-level key with the name for each page.
 With this multi-page format, the simple manifest listed above becomes:
+
 
 ```json
 {
@@ -54,6 +56,7 @@ With this multi-page format, the simple manifest listed above becomes:
         ]
     },
 }```
+
 
 To access these pages, just add the page name after the URL. For example, 
 if the browser is hosted at `http://0.0.0.0:8050/`, that URL will load 
@@ -90,5 +93,6 @@ Here is an example of how to add the `'key'` to the manifest (note that it must 
         "key": "#abcdef1234"
     },
 }```
+
 
 To access the second page, you must use the URL `http://0.0.0.0:8050/second_page#abcdef1234`
