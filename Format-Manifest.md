@@ -14,7 +14,7 @@ Note that all description fields support formatting with [Markdown](https://en.w
 
 Simple Example:
 
-```json
+```
 {
     "page_title": "Title at the top of the page",
     "page_description": "Text with more room to describe the collection of data which is found in this folder.",
