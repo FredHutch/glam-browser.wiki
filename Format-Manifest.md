@@ -99,3 +99,44 @@ Here is an example of how to add the `'key'` to the manifest (note that it must 
 
 
 To access the second page, you must use the URL `http://0.0.0.0:8050/second_page#abcdef1234`
+
+
+### Adding default metadata
+
+It can be helpful to define the metadata which is used as the default for various
+fields in the browser. This does not restrict what options are available to the user,
+but it does change what plots will be shown to the user when they first load a given
+dataset. You can add the default fields for each dataset as follows:
+
+
+```json
+{
+    "main": {
+        "page_title": "...",
+        "page_description": "...",
+        "contents": [
+            {
+                "fp": "glam.index.hdf5",
+                "name": "Microbiome Experiment",
+                "description": "Description of microbiome experiment",
+                "defaults": {
+                    "parameter": "treatment",
+                    "x": "timepoint",
+                    "color": "treatment",
+                    "plot_type": "line",
+                    "overlay_label": "timepoint",
+                }
+            }
+        ]
+    }
+}
+```
+
+
+The fields in the `"defaults"` dict are:
+
+- `parameter`: The parameter in the `--formula` (if specified with _geneshot_) which is selected by default in multiple panels in the browser
+- `x`: The column of the metadata selected as the X-axis in the single CAG abundance display
+- `color`: The column of the metadata selected as the color in the single CAG abundance display
+- `plot_type`: The type of plot in the single CAG abundance display (`scatter`, `line`, `boxplot`, or `strip`)
+- `overlay_label`: The column of the metadata used to color specimens in the beta diversity ordination panel
