@@ -32,3 +32,64 @@ Simple Example:
     ]
 }
 ```
+
+### Adding multiple pages
+
+To host multiple pages from the same server, you can add a top-level key with the name for each page.
+With this multi-page format, the simple manifest listed above becomes:
+
+```json
+{
+    "main": {
+        "page_title": "...",
+        "page_description": "...",
+        "contents": [
+            ...
+        ]
+    },
+    "second_page": {
+        "page_title": "...",
+        "page_description": "...",
+        "contents": [
+            ...
+        ]
+    },
+}```
+
+To access these pages, just add the page name after the URL. For example, 
+if the browser is hosted at `http://0.0.0.0:8050/`, that URL will load 
+the `main` page and then you can access the second page at 
+`http://0.0.0.0:8050/second_page`. 
+
+
+### Adding password protection
+
+You have the option of setting a password to restrict access to any dataset.
+This is done in a rather simple way, by setting a key in the manifest which
+must be provided in the URL in order for the page to load. The data is protected
+from being accessed via the browser, but the user is responsible for controlling
+access to the underlying data and this should not be misconstrued as a comprehensive
+data privacy measure.
+
+Here is an example of how to add the `'key'` to the manifest (note that it must start with a `#`).
+
+```json
+{
+    "main": {
+        "page_title": "...",
+        "page_description": "...",
+        "contents": [
+            ...
+        ]
+    },
+    "second_page": {
+        "page_title": "...",
+        "page_description": "...",
+        "contents": [
+            ...
+        ],
+        "key": "#abcdef1234"
+    },
+}```
+
+To access the second page, you must use the URL `http://0.0.0.0:8050/second_page#abcdef1234`
