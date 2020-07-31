@@ -30,8 +30,7 @@ Simple Example:
             "description": "Longer description of this second dataset."
         }
     ]
-}
-```
+}```
 
 ### Adding multiple pages
 
