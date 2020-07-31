@@ -56,7 +56,8 @@ With this multi-page format, the simple manifest listed above becomes:
             ...
         ]
     },
-}```
+}
+```
 
 
 To access these pages, just add the page name after the URL. For example, 
@@ -93,7 +94,8 @@ Here is an example of how to add the `'key'` to the manifest (note that it must 
         ],
         "key": "#abcdef1234"
     },
-}```
+}
+```
 
 
 To access the second page, you must use the URL `http://0.0.0.0:8050/second_page#abcdef1234`
