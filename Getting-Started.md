@@ -1,7 +1,7 @@
 To launch the GLAM Browser with your own data, you need to:
 
 - Index your _geneshot_ results file(s)
-- Set up your local environment
+- [Set up your local environment](#2-setting-up-your-local-environment)
 - Launch the browser
 
 ### 1. Indexing _geneshot_ results file(s)
