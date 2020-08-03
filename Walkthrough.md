@@ -5,6 +5,8 @@ The GLAM Browser has multiple components, and in this walkthrough you can view a
 - [Gene Analysis Summary](#gene-analysis-summary)
 - [Single Sample Display](#single-sample-display)
 - [Ordination Analysis](#ordination-analysis)
+- [CAG Summary](#cag-summary)
+- [Association Screening](association-screening)
 
 
 ### Landing Page
@@ -109,3 +111,54 @@ which displays information for individual specimens.
 
 
 ![Ordination Analysis](https://github.com/FredHutch/glam-browser/raw/master/assets/ordination_analysis.png)
+
+
+### CAG Summary
+
+The CAG Summary panel displays summary metrics for the CAGs constructed in this analysis. Metrics include:
+
+- Size: number of genes making up each CAG
+- Entropy: the evenness of CAG abundance across specimens ([link](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html))
+- Mean Abund.: mean abundance of CAG relative abundance across all specimens
+- Prevalence: the proportion of specimens in which the CAG was detected > 0
+- Std. Abund.: the standard deviation of the relative abundance metric across all specimens
+
+Be default, the summary histogram shows the number of genes which are found within the CAGs in each bin.
+The user may alternatively select to display the number of CAGs in each bin.
+
+In addition to toggling the log10 scale transformation of the horizontal axis, the user may use the slider to
+change the number of bins used to construct the histogram.
+
+![CAG Summary](https://github.com/FredHutch/glam-browser/raw/master/assets/cag_summary.png)
+
+
+### Association Screening
+
+For datasets which were processed including the `--formula` flag
+([link](https://github.com/Golob-Minot/geneshot/wiki/statistical-analysis)),
+the GLAM Browser will display the results of using 
+[corncob](https://github.com/bryandmartin/corncob/)
+to estimate the association of the relative abundance of each CAG with the
+experimental model defined with that flag.
+
+The results for each CAG are provided for each parameter in the model, and the syntax used to
+display those results can be slightly confusing at first look. For parameters which indicate
+continuous values, the name of the variable is used for the parameter. In contrast, parameters
+which indicate categorical variables will be concatenated with the value used for each comparison.
+For example, if a user were to provide a manifest with columns including:
+
+- `day`: A categorical variable including `day_0`, `day_17`, and `day_44`
+- `dosage`: A continuous variable with numeric values `10`, `20`, and `40`
+
+And then if they were to run `geneshot` with `--formula day + dosage`, then the marginal
+association of the relative abundance of each CAG will estimated using _corncob_. Each
+categorical variable will be compared against the lowest value for that variable, which in this
+case would lead to a comparison of `day_0` vs. `day_17` and `day_0` vs. `day_44`. The
+results of those comparisons in the model would be presented as `dayday_17` and `dayday_44`,
+respectively. In contrast, the results for estimated coefficient of association with the
+`dosage` variable would be presented with the parameter simply named `dosage`. While this syntax
+is slightly inelegant, our goal is that the parameter names can be unambiguously interpreted
+when read in the context of the `--formula` string listed [at the top of the page](#page-header).
+
+
+![Association Screening](https://github.com/FredHutch/glam-browser/raw/master/assets/association_screening.png)
