@@ -4,6 +4,7 @@ The GLAM Browser has multiple components, and in this walkthrough you can view a
 - [Page Header](#page-header)
 - [Gene Analysis Summary](#gene-analysis-summary)
 - [Single Sample Display](#single-sample-display)
+- [Ordination Analysis](#ordination-analysis)
 
 
 ### Landing Page
@@ -57,6 +58,11 @@ As with all of the plots displayed in the browser, the image may be saved by cli
 icon, and the user may click and drag to select regions of the plot to zoom in. Double-clicking the plot
 will reset the plot area to show all of the data.
 
+Individual specimens may be masked from this display by deselecting them in the [manifest](#manifest)
+panel at the bottom on the page. This show/hide functionality applies to any plot in the browser
+which displays information for individual specimens.
+
+
 ![Gene Analysis Summary](https://github.com/FredHutch/glam-browser/raw/master/assets/gene_analysis_summary.png)
 
 
@@ -78,3 +84,28 @@ to display the abundance of each CAG (on the vertical axis) against the number o
 ![Single Sample Display](https://github.com/FredHutch/glam-browser/raw/master/assets/single_sample_display.png)
 
 
+### Ordination Analysis
+
+The ordination analysis panel summarizes the similarity of specimens on the basis of the relative
+abundance of the microbes detected. At its most basic level, the comparison of specimens is based on the
+vectors of relative abundance for each CAG in each specimen. The distance metric computed from those
+abundance vectors may be selected (Bray-Curtis is used by default).
+
+In order to graphically display the similarity of specimens, a dimensionality reduction (or 'ordination')
+analysis is used to compress the maximum possible amount of variation into two composite axes. Ordination
+methods supported by this display include PCA and t-SNE.
+
+When performing PCA, the user may select which of the composite axes will be displayed in the plot. By
+default PC1 is displayed against PC2, but any combination of axes may be selected. The axis label for PCA
+includes the percentage of total variation which is captured by the component axis.
+
+As with all of the plots displayed in the browser, the image may be saved by clicking on the small camera
+icon, and the user may click and drag to select regions of the plot to zoom in. Double-clicking the plot
+will reset the plot area to show all of the data.
+
+Individual specimens may be masked from this display by deselecting them in the [manifest](#manifest)
+panel at the bottom on the page. This show/hide functionality applies to any plot in the browser
+which displays information for individual specimens.
+
+
+![Ordination Analysis](https://github.com/FredHutch/glam-browser/raw/master/assets/ordination_analysis.png)
