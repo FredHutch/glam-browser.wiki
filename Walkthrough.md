@@ -6,7 +6,8 @@ The GLAM Browser has multiple components, and in this walkthrough you can view a
 - [Single Sample Display](#single-sample-display)
 - [Ordination Analysis](#ordination-analysis)
 - [CAG Summary](#cag-summary)
-- [Association Screening](association-screening)
+- [Association Screening](#association-screening)
+- [CAG Abundance Heatmap](#cag-abundance-heatmap)
 
 
 ### Landing Page
@@ -162,3 +163,43 @@ when read in the context of the `--formula` string listed [at the top of the pag
 
 
 ![Association Screening](https://github.com/FredHutch/glam-browser/raw/master/assets/association_screening.png)
+
+
+### CAG Abundance Heatmap
+
+The CAG Abundance Heatmap panel shows the relative abundance of multiple CAGs across the
+specimens in this dataset, with many options available for the user to customize the display.
+
+The "Display Top CAGs By" menu allows the user to select which CAGs are displayed in the heatmap.
+By default, the CAGs with the highest relative abundance across the dataset are displayed. 
+Alternatively, the CAGs made up of the largest size (number of genes) may be shown. In addition,
+if a `--formula` was provided for the analysis, then the CAGs with the most consistent association
+with each parameter will be shown (those with the largest [Wald statistic](https://en.wikipedia.org/wiki/Wald_test)).
+See the discussion of the [association screening panel](#association-panel) for details on
+parameter string formatting. When a parameter from the `--formula` is selected, then additional
+display elements will be added to the plot to show the estimated coefficient for each CAG against
+that parameter.
+
+After sorting by the indicated method (abundance, size, or formula parameter), CAGs may be filtered
+for display based on CAG size using the "CAG Size Filter" slider. After sorting as indicated and
+filtering by size, the number of CAGs shown in this plot can be modified with the "Number of CAGs
+to Display" slider.
+
+In the heatmap, the relative abundance of each CAG is shown across all specimens. Specimens may be
+annotated by user-defined metadata by selecting those column names in the "Display Metadata" selector.
+
+As with all of the plots displayed in the browser, the image may be saved by clicking on the small camera
+icon, and the user may click and drag to select regions of the plot to zoom in. Double-clicking the plot
+will reset the plot area to show all of the data.
+
+Individual specimens may be masked from this display by deselecting them in the [manifest](#manifest)
+panel at the bottom on the page. This show/hide functionality applies to any plot in the browser
+which displays information for individual specimens.
+
+CAGs may also be annotated by a marginal plot indicating the taxonomic assignments of the collection
+of genes found in each. By selecting a taxonomic rank in the "Taxonomic Annotation" menu, a color
+bar will be added which indicates the majority organism assigned at that rank. Mousing over each
+cell in the heatmap displays additional details, including the total number of genes assigned for
+that taxonomic analysis.
+
+![CAG Abundance Heatmap](https://github.com/FredHutch/glam-browser/raw/master/assets/cag_abundance_heatmap.png)
