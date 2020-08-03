@@ -8,6 +8,7 @@ The GLAM Browser has multiple components, and in this walkthrough you can view a
 - [CAG Summary](#cag-summary)
 - [Association Screening](#association-screening)
 - [CAG Abundance Heatmap](#cag-abundance-heatmap)
+- [CAG Annotation Heatmap](#cag-annotation-heatmap)
 
 
 ### Landing Page
@@ -203,3 +204,27 @@ cell in the heatmap displays additional details, including the total number of g
 that taxonomic analysis.
 
 ![CAG Abundance Heatmap](https://github.com/FredHutch/glam-browser/raw/master/assets/cag_abundance_heatmap.png)
+
+
+### CAG Annotation Heatmap
+
+One of the really interesting aspects of CAG-based analysis is that each CAG consists of one or more genes,
+and every gene can be annotated on the basis of its most likely taxonomic assignment or metabolic function.
+In order to visualize those results, the GLAM Browser provides a heatmap showing the proportion of genes
+from each CAG which were assigned a given annotation. The CAGs being selected for display can be customized
+using the same set of controls as the [CAG Abundance Heatmap](#cag-abundance-heatmap).
+
+The type of annotations being displayed can be either "functional" (computed using the 
+[eggNOG mapper](http://eggnogdb.embl.de/)), or "taxonomic" (computed with DIAMOND by alignment against RefSeq).
+For taxonomic annotations, the user may opt to show annotations at every level ('taxonomic'), or focus on
+the annotations at a particular rank ('family', 'genus', or 'species'). 
+
+One item of note for the annotation display is that the estimated coefficients of association for every
+CAG against a parameter of interest has additionally been aggregated over each annotation label, which
+results in an estimated coefficient of association for every annotation label. Operationally, this means that
+when the user decides to display annotations from CAGs which are associated with a given parameter the resulting
+plot includes marginal displays for the estimated association of each CAG with that parameter (at the top
+of the plot), while also showing a marginal display on the right-hand side which summarizes the aggregate
+association of each annotation label.
+
+![CAG Annotation Heatmap](https://github.com/FredHutch/glam-browser/raw/master/assets/cag_annotation_heatmap.png)
