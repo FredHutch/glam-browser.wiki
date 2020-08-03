@@ -9,6 +9,8 @@ The GLAM Browser has multiple components, and in this walkthrough you can view a
 - [Association Screening](#association-screening)
 - [CAG Abundance Heatmap](#cag-abundance-heatmap)
 - [CAG Annotation Heatmap](#cag-annotation-heatmap)
+- [Plot CAG Abundance](#plot-cag-abundance)
+- [Manifest](#manifest)
 
 
 ### Landing Page
@@ -102,6 +104,14 @@ methods supported by this display include PCA and t-SNE.
 When performing PCA, the user may select which of the composite axes will be displayed in the plot. By
 default PC1 is displayed against PC2, but any combination of axes may be selected. The axis label for PCA
 includes the percentage of total variation which is captured by the component axis.
+
+The user may decide to use a column from the manifest metadata sheet to color the points in the
+ordination plot. When a metadata label is selected, the points in the scatter plot will be colored
+based on the annotation of each specimen in that column. In addition, the groups of samples which share
+a unique value in that column will be compared with the
+[ANOSIM algorithm](http://scikit-bio.org/docs/0.2.3/generated/generated/skbio.stats.distance.anosim.html#skbio.stats.distance.anosim).
+This algorithm computes the fraction of total inter-specimen distances which are found within vs.
+between groups, with significance estimated by permutation (1,000 permutations).
 
 As with all of the plots displayed in the browser, the image may be saved by clicking on the small camera
 icon, and the user may click and drag to select regions of the plot to zoom in. Double-clicking the plot
@@ -228,3 +238,50 @@ of the plot), while also showing a marginal display on the right-hand side which
 association of each annotation label.
 
 ![CAG Annotation Heatmap](https://github.com/FredHutch/glam-browser/raw/master/assets/cag_annotation_heatmap.png)
+
+
+### Plot CAG Abundance
+
+After identifying CAGs which are associated with a particular experimental model, a user may
+seek to plot the relative abundance of those CAGs across the specimens from this dataset. The
+"Plot CAG Abundance" panel lets the user display the CAG relative abundance in a highly customizable
+plot, selecting columns from the manifest to be used for the X-axis, color, and facet. The Y-axis
+will always show the relative abundance of the selected CAG, and can be shown on either a linear
+or log axis, depending on the selection with the "Log Scale" radio button.
+
+A small number of plot types are available, including line plots, point (scatter) plots, box plots, and strip plots 
+(which is just a point plot with a slight jitter introduced to help distinguish overlapping points).
+
+To help provide a biological interpretation of each CAG, the taxonomic annotation for that collection
+of genes is shown as a sunburst plot below the abundance display.
+
+If the user would like to mask specimens from the abundance display, simply deselect those specimens
+from the manifest table shown immediately below the CAG abundance plot.
+
+As an alternative to showing the abundance of a single CAG, the user may alternatively decide to
+display a collection of CAGs based on the "Association & Identity". In this mode, the user must
+select a parameter from the `--formula` and also select a taxonomic annotation. With those selections,
+the collection of CAGs which are (a) associated with a selected parameter at a given p-value threshold,
+and (b) contain at least one gene with the specified annotation.
+
+
+![Plot CAG Abundance](https://github.com/FredHutch/glam-browser/raw/master/assets/plot_cag_abundance.png)
+
+
+### Manifest
+
+At the bottom of the page for each experiment is a table which displays the metadata provided
+by the user as the manifest CSV when running _geneshot_. The primary reason to include this table
+is that it provides a mechanism for the user to manually mask specimens from the display items
+above. Every individual specimen can be masked by clicking the check box on the left side of the
+table. While masking a set of specimens will remove them from the plot elements, it will not change
+any of the summary metrics or _corncob_ results which have been computed to estimate the association
+of CAGs with an experimental model.
+
+![Manifest](https://github.com/FredHutch/glam-browser/raw/master/assets/manifest.png)
+
+In order to show or hide a large group of specimens, use the "Bulk Select" button. Any formula
+provided in this dialog box will be applied to the metadata table, and any specimen which is
+evaluated as `True` will be retained.
+
+![Bulk Select](https://github.com/FredHutch/glam-browser/raw/master/assets/bulk_select.png)
