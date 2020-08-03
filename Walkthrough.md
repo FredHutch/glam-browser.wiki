@@ -2,6 +2,8 @@ The GLAM Browser has multiple components, and in this walkthrough you can view a
 
 - [Landing Page](#landing-page)
 - [Page Header](#page-header)
+- [Gene Analysis Summary](#gene-analysis-summary)
+- [Single Sample Display](#single-sample-display)
 
 
 ### Landing Page
@@ -56,3 +58,23 @@ icon, and the user may click and drag to select regions of the plot to zoom in. 
 will reset the plot area to show all of the data.
 
 ![Gene Analysis Summary](https://github.com/FredHutch/glam-browser/raw/master/assets/gene_analysis_summary.png)
+
+
+### Single Sample Display
+
+The single sample display shows the abundance of every CAG in a particular sample.
+
+The Relative Abundance displayed for each CAG is the proportion of the reads from the specimen which
+align to the genes found in each CAG, normalized by the length of each gene such that 10X sequencing
+depth of a gene which is 1kb in length is treated identically to the 10X sequencing depth of a gene
+which is 2kb in length. Each CAG consists of >=1 gene, and the relative abundance for each CAG is
+computed using the sum of sequencing depth for all of the genes found in that CAG. Note that every gene
+is assigned to exactly 1 CAG.
+
+The controls for this display allow the user to select which specimen to display, as well as the option
+to display the abundance of each CAG (on the vertical axis) against the number of genes in each CAG
+(the default option), or against the relative abundance of the same CAG in another specimen.
+
+![Single Sample Display](https://github.com/FredHutch/glam-browser/raw/master/assets/single_sample_display.png)
+
+
