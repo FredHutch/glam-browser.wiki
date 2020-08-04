@@ -61,13 +61,12 @@ The most straightforward for a user to run the GLAM Browser is to run a set of
 Docker containers on your local computer. We will use Docker Compose, which will
 start GLAM and redis each in their own container and network them together.
 
-1. Clone this GitHub repository to your computer and navigate to that folder.
+1. Clone this GitHub repository to your computer and navigate to that folder. The only files from the repository which are strictly needed for running the browser are `public-docker-compose.yml`, `redis.conf`, and the contents of `data/`.
 2. Make a folder called `data/` and place your input data files (and optional `manifest.json`) in that folder.
 3. Set up [Docker Desktop](https://www.docker.com/products/docker-desktop) on your computer
 4. Run the Docker containers as follows:
 
 ```#!/bin/bash
-
 docker-compose -f public-docker-compose.yml up
 ```
 
