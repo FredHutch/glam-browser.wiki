@@ -13,9 +13,14 @@ produce the GLAM index file, use the `index.nf` utility as follows
 (e.g., on `geneshot.results.hdf5`):
 
 ```#!/bin/bash
-nextflow run FredHutch/glam-browser \
-    --input geneshot.results.hdf5 \
-    --output glam.index.hdf5
+    Usage:
+
+    nextflow run FredHutch/glam-browser <ARGUMENTS>
+    
+    Arguments:
+      --input               Geneshot results (".hdf5") file to process
+      --output_folder       Folder for output GLAM index
+      --output_prefix       Prefix used to name the GLAM index (".index.hdf5" will be appended)
 ```
 
 Run `nextflow run FredHutch/glam-browser --help` for a complete list of options.
