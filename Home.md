@@ -18,4 +18,3 @@ Using this wiki, you should be able to:
 - [[Launch the GLAM Browser|getting-started]]
 - [[Add descriptions of each experiment|format-manifest]]
 - [[Walk through each type of display|walkthrough]]
-- [[Explore advanced features|advanced-features]]
