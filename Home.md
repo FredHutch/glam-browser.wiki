@@ -18,3 +18,8 @@ Using this wiki, you should be able to:
 - [[Launch the GLAM Browser|getting-started]]
 - [[Add descriptions of each experiment|format-manifest]]
 - [[Walk through each type of display|walkthrough]]
+
+
+### Demonstration
+
+You may peruse an example of the GLAM Browser (showing published datasets), at [glam-demo.fredhutch.org](https://glam-demo.fredhutch.org/).
